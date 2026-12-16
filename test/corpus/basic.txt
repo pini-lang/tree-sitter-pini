@@ -1,0 +1,19 @@
+==================
+empty source
+==================
+
+---
+
+(source_file)
+
+==================
+line and doc comments
+==================
+
+; line comment
+# doc comment
+---
+
+(source_file
+  (line_comment)
+  (doc_comment))
