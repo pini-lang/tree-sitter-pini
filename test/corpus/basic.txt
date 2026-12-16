@@ -1,19 +1,79 @@
 ==================
-empty source
+comments and return
 ==================
 
----
-
-(source_file)
-
-==================
-line and doc comments
-==================
-
-; line comment
-# doc comment
+; 行注释
+# 文档注释
+f|func() -> (I32,):
+    return 42
 ---
 
 (source_file
-  (line_comment)
-  (doc_comment))
+  (comment)
+  (comment)
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (return_statement
+        (integer_literal)))))
+
+==================
+string interpolation
+==================
+
+f|func(x: I32,) -> (String,):
+    return "值=\(x)"
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (return_statement
+        (string
+          (string_start)
+          (interpolation
+            (interpolation_start)
+            (identifier))
+          (string_end))))))
+
+==================
+numbers and operators
+==================
+
+f|func() -> (I32,):
+    let a: I32 = 0xFF + 2 * 3
+    let b: F64 = 1.5e-2
+    return a
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (variable_declaration
+        (identifier)
+        (type_identifier)
+        (binary_expression
+          (integer_literal)
+          (binary_expression
+            (integer_literal)
+            (integer_literal))))
+      (variable_declaration
+        (identifier)
+        (type_identifier)
+        (float_literal))
+      (return_statement
+        (identifier)))))

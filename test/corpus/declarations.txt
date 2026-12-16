@@ -1,0 +1,156 @@
+==================
+flat declarations
+==================
+
+(点)
+x: I32 = 0
+y: I32 = 0
+
+((点))
+取x|self() -> (I32,):
+    return self.x
+
+[颜色]
+红
+绿
+
+<描述>
+描述(self,) -> (String,): return "默认"
+
+[描述|given]
+次数: I32 = 0
+
+[libc|foreign]
+puts: (String,) -> (I32,)
+
+[工具|import]
+libc = "../../libc"
+
+[工具|export]
+add|a = 加法
+---
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (field_item
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal)))
+    (field_item
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal))))
+  (impl_block
+    (identifier)
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (parenthesized_type
+          (type_identifier))
+        (block
+          (return_statement
+            (member_expression
+              (self_expression)
+              (identifier)))))))
+  (enum_declaration
+    (identifier)
+    (variant_item
+      (variant_declaration
+        (identifier)))
+    (variant_item
+      (variant_declaration
+        (identifier))))
+  (trait_declaration
+    (identifier)
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)))
+        (parenthesized_type
+          (type_identifier))
+        (return_statement
+          (string
+            (string_start)
+            (string_end))))))
+  (given_block
+    (identifier)
+    (field_item
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal))))
+  (foreign_block
+    (block_name
+      (identifier))
+    (foreign_symbol
+      (identifier)
+      (parenthesized_type
+        (type_identifier)
+        (parenthesized_type
+          (type_identifier)))))
+  (import_block
+    (block_name
+      (identifier))
+    (import_entry
+      (identifier)
+      (string
+        (string_start)
+        (string_end))))
+  (export_block
+    (block_name
+      (identifier))
+    (export_entry
+      (identifier)
+      (identifier)
+      (identifier))))
+
+==================
+generic trait impl
+==================
+
+<<集合<T>>>
+判空|self() -> (Bool,):
+    return true
+
+[[String]]
+判空|self() -> (Bool,):
+    return len(self) == 0
+---
+
+(source_file
+  (impl_block
+    (identifier)
+    (generic_parameters
+      (generic_parameter
+        (type_identifier)))
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (parenthesized_type
+          (type_identifier))
+        (block
+          (return_statement
+            (boolean_literal))))))
+  (impl_block
+    (identifier)
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (parenthesized_type
+          (type_identifier))
+        (block
+          (return_statement
+            (binary_expression
+              (call_expression
+                (identifier)
+                (argument_list
+                  (self_expression)))
+              (integer_literal))))))))

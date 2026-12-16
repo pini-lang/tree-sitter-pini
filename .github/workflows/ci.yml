@@ -13,3 +13,17 @@ jobs:
       - uses: tree-sitter/setup-action/cli@v2
       - run: tree-sitter generate
       - run: tree-sitter test
+
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tree-sitter/setup-action/cli@v2
+      - name: Checkout corpus repositories
+        run: |
+          git clone --depth 1 https://github.com/pini-lang/pini-bootstrap.git "$RUNNER_TEMP/pini-bootstrap"
+          git clone --depth 1 https://github.com/pini-lang/pini-swift.git "$RUNNER_TEMP/pini-swift"
+      - run: bash scripts/check-corpus.sh
+        env:
+          PINI_BOOTSTRAP_DIR: ${{ runner.temp }}/pini-bootstrap
+          PINI_SWIFT_DIR: ${{ runner.temp }}/pini-swift

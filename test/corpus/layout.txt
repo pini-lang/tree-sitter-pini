@@ -1,0 +1,75 @@
+==================
+nested blocks and transparent lines
+==================
+
+f|func(a: I32,) -> (I32,):
+    ; 块内注释
+
+    if a > 0:
+        while a < 3:
+            a = a + 1
+    return a
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (comment)
+      (if_statement
+        (binary_expression
+          (identifier)
+          (integer_literal))
+        (block
+          (while_statement
+            (binary_expression
+              (identifier)
+              (integer_literal))
+            (block
+              (assignment_statement
+                (identifier)
+                (binary_expression
+                  (identifier)
+                  (integer_literal)))))))
+      (return_statement
+        (identifier)))))
+
+==================
+block carrying paren
+==================
+
+f|func() -> ():
+    let g = (func (n: I32,) -> (I32,):
+        return n + 1
+    )
+    return
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (parenthesized_type)
+    (block
+      (variable_declaration
+        (identifier)
+        (parenthesized_expression
+          (lambda_expression
+            (parameter_list
+              (parameter
+                (identifier)
+                (type_identifier)))
+            (parenthesized_type
+              (type_identifier))
+            (block
+              (return_statement
+                (binary_expression
+                  (identifier)
+                  (integer_literal)))))))
+      (return_statement))))

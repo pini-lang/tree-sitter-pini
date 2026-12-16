@@ -1,0 +1,191 @@
+==================
+collections and slicing
+==================
+
+f|func(xs: Array<I32>,) -> (I32,):
+    let a = [1, 2, 3,]
+    let d = {"k": I32 = 1,}
+    let s = {1, 2, 3}
+    let (甲, 乙,) = (1, 2,)
+    return xs[0]
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)))))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (variable_declaration
+        (identifier)
+        (array_literal
+          (integer_literal)
+          (integer_literal)
+          (integer_literal)))
+      (variable_declaration
+        (identifier)
+        (brace_literal
+          (dictionary_entry
+            (string
+              (string_start)
+              (string_end))
+            (type_identifier)
+            (integer_literal))))
+      (variable_declaration
+        (identifier)
+        (brace_literal
+          (integer_literal)
+          (integer_literal)
+          (integer_literal)))
+      (variable_declaration
+        (parenthesized_expression
+          (identifier)
+          (identifier))
+        (parenthesized_expression
+          (integer_literal)
+          (integer_literal)))
+      (return_statement
+        (subscript_expression
+          (identifier)
+          (integer_literal))))))
+
+==================
+lambda call and try
+==================
+
+f|func(输入: ^I32,) -> (I32,):
+    let g = func (n: I32,) -> (I32,): return n + 1
+    print(g(1))
+    return try 输入 else 错误:
+        return 0
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (result_type
+          (type_identifier))))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (variable_declaration
+        (identifier)
+        (lambda_expression
+          (parameter_list
+            (parameter
+              (identifier)
+              (type_identifier)))
+          (parenthesized_type
+            (type_identifier))
+          (return_statement
+            (binary_expression
+              (identifier)
+              (integer_literal)))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (call_expression
+              (identifier)
+              (argument_list
+                (integer_literal))))))
+      (return_statement
+        (try_expression
+          (identifier)
+          (identifier)
+          (block
+            (return_statement
+              (integer_literal))))))))
+
+==================
+match and labelled loop
+==================
+
+f|func(形状: 图形, xs: Array<I32>,) -> (I32,):
+    match 形状:
+        case .圆(r,):
+            return r
+        case .矩形(w: 宽, h,):
+            return 宽
+    let total = 0
+    外|while total < 3:
+        for (值,) in xs:
+            total = total + 值
+            continue 外
+    return total
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier))
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)))))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (match_statement
+        (identifier)
+        (case_clause
+          (pattern
+            (call_expression
+              (enum_case
+                (identifier))
+              (argument_list
+                (identifier))))
+          (block
+            (return_statement
+              (identifier))))
+        (case_clause
+          (pattern
+            (identifier)
+            (pattern_bindings
+              (pattern_binding
+                (identifier)
+                (identifier))
+              (pattern_binding
+                (identifier))))
+          (block
+            (return_statement
+              (identifier)))))
+      (variable_declaration
+        (identifier)
+        (integer_literal))
+      (labelled_statement
+        (identifier)
+        (while_statement
+          (binary_expression
+            (identifier)
+            (integer_literal))
+          (block
+            (for_statement
+              (parenthesized_expression
+                (identifier))
+              (identifier)
+              (block
+                (assignment_statement
+                  (identifier)
+                  (binary_expression
+                    (identifier)
+                    (identifier)))
+                (continue_statement
+                  (identifier)))))))
+      (return_statement
+        (identifier)))))
