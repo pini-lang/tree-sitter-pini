@@ -959,10 +959,6 @@
           "named": true
         },
         {
-          "type": "unreachable_statement",
-          "named": true
-        },
-        {
           "type": "unroll_statement",
           "named": true
         },
@@ -2756,10 +2752,6 @@
           "named": true
         },
         {
-          "type": "unreachable_statement",
-          "named": true
-        },
-        {
           "type": "unroll_statement",
           "named": true
         },
@@ -3429,10 +3421,6 @@
           "named": true
         },
         {
-          "type": "unreachable_statement",
-          "named": true
-        },
-        {
           "type": "unroll_statement",
           "named": true
         },
@@ -3818,10 +3806,6 @@
         },
         {
           "type": "return_statement",
-          "named": true
-        },
-        {
-          "type": "unreachable_statement",
           "named": true
         },
         {
@@ -5896,11 +5880,6 @@
     }
   },
   {
-    "type": "unreachable_statement",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "unroll_statement",
     "named": true,
     "fields": {
@@ -6738,10 +6717,6 @@
   {
     "type": "type_identifier",
     "named": true
-  },
-  {
-    "type": "unreachable",
-    "named": false
   },
   {
     "type": "unroll",
