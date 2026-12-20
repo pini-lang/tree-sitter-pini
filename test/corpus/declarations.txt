@@ -12,7 +12,8 @@ y: I32 = 0
 
 [颜色]
 红
-绿
+绿|case
+蓝|case(I32,)
 
 <描述>
 描述(self,) -> (String,): return "默认"
@@ -63,7 +64,13 @@ add|a = 加法
         (identifier)))
     (variant_item
       (variant_declaration
-        (identifier))))
+        (identifier)))
+    (variant_item
+      (variant_declaration
+        (identifier)
+        (variant_payload
+          (variant_field
+            (type_identifier))))))
   (trait_declaration
     (identifier)
     (method_item
