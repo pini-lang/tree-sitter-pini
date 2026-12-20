@@ -223,8 +223,7 @@ module.exports = grammar({
       optional(seq('|', field('modifier', choice('func', 'test', 'self', 'own', 'foreign', 'unsafe')))),
       optional($.generic_parameters),
       field('parameters', $.parameter_list),
-      choice('->', '=>'),
-      field('return_type', $._type),
+      optional(seq(choice('->', '=>'), field('return_type', $._type))),
       ':', choice($.block, seq($._statement, optional($._newline))),
     ),
 
@@ -310,8 +309,7 @@ module.exports = grammar({
       field('name', $._name),
       optional(seq('|', field('modifier', choice('self', 'own', 'foreign', 'unsafe')))),
       field('parameters', $.parameter_list),
-      choice('->', '=>'),
-      field('return_type', $._type),
+      optional(seq(choice('->', '=>'), field('return_type', $._type))),
       optional(seq(':', $._body)),
     ),
 
@@ -621,8 +619,7 @@ module.exports = grammar({
     lambda_expression: $ => seq(
       'func',
       field('parameters', $.parameter_list),
-      choice('->', '=>'),
-      field('return_type', $._type),
+      optional(seq(choice('->', '=>'), field('return_type', $._type))),
       ':',
       $._body,
     ),
