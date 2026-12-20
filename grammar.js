@@ -20,7 +20,7 @@ const KEYWORDS = [
   'var', 'let', 'func', 'enum', 'object', 'if', 'elif', 'else', 'match', 'case',
   'while', 'step', 'for', 'in', 'try', 'return', 'break', 'continue', 'self', 'own',
   'defer', 'import', 'export', 'nil', 'capture', 'await', 'wait', 'unsafe', 'test',
-  'foreign', 'detach', 'pass', 'using', 'given', 'unroll', 'weak', 'as', 'unreachable',
+  'foreign', 'detach', 'pass', 'using', 'given', 'unroll', 'weak', 'as',
 ];
 
 const ASSIGN_OPS = [
@@ -327,7 +327,6 @@ module.exports = grammar({
       $.break_statement,
       $.continue_statement,
       $.pass_statement,
-      $.unreachable_statement,
       $.unroll_statement,
       $.defer_statement,
       $.detach_statement,
@@ -436,8 +435,6 @@ module.exports = grammar({
     continue_statement: $ => seq('continue', optional(field('label', $._name))),
 
     pass_statement: $ => 'pass',
-
-    unreachable_statement: $ => 'unreachable',
 
     detach_statement: $ => seq('detach', field('value', $._expression)),
 

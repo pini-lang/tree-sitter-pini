@@ -1862,10 +1862,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "unreachable_statement"
-        },
-        {
-          "type": "SYMBOL",
           "name": "unroll_statement"
         },
         {
@@ -2589,10 +2585,6 @@
     "pass_statement": {
       "type": "STRING",
       "value": "pass"
-    },
-    "unreachable_statement": {
-      "type": "STRING",
-      "value": "unreachable"
     },
     "detach_statement": {
       "type": "SEQ",
@@ -5165,15 +5157,6 @@
           },
           "named": true,
           "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "unreachable"
-          },
-          "named": true,
-          "value": "identifier"
         }
       ]
     },
@@ -5587,10 +5570,6 @@
       {
         "type": "STRING",
         "value": "as"
-      },
-      {
-        "type": "STRING",
-        "value": "unreachable"
       },
       {
         "type": "STRING",
