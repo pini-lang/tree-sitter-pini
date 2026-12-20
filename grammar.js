@@ -20,7 +20,7 @@ const KEYWORDS = [
   'var', 'let', 'func', 'enum', 'object', 'if', 'elif', 'else', 'match', 'case',
   'while', 'step', 'for', 'in', 'try', 'return', 'break', 'continue', 'self', 'own',
   'defer', 'import', 'export', 'nil', 'capture', 'await', 'wait', 'unsafe', 'test',
-  'foreign', 'detach', 'pass', 'using', 'unroll', 'weak', 'as', 'unreachable',
+  'foreign', 'detach', 'pass', 'using', 'given', 'unroll', 'weak', 'as', 'unreachable',
 ];
 
 const ASSIGN_OPS = [
@@ -289,6 +289,7 @@ module.exports = grammar({
 
     variant_declaration: $ => seq(
       field('name', $._name),
+      optional(seq('|', 'case')),
       optional($.variant_payload),
     ),
 
@@ -298,10 +299,7 @@ module.exports = grammar({
       ')',
     ),
 
-    variant_field: $ => seq(
-      optional(seq(field('name', alias($.type_identifier, $.identifier)), ':')),
-      field('type', $._type),
-    ),
+    variant_field: $ => field('type', $._type),
 
     method_item: $ => seq(
       $.method_declaration,
