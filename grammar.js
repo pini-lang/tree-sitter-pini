@@ -21,6 +21,7 @@ const KEYWORDS = [
   'while', 'step', 'for', 'in', 'try', 'return', 'break', 'continue', 'self', 'own',
   'defer', 'import', 'export', 'nil', 'capture', 'await', 'wait', 'unsafe', 'test',
   'foreign', 'detach', 'pass', 'using', 'given', 'unroll', 'weak', 'as',
+  'struct', 'trait', 'impl',
 ];
 
 const ASSIGN_OPS = [
@@ -113,7 +114,7 @@ module.exports = grammar({
     [$.pattern, $._primary_expression],
     [$.pattern, $.enum_case],
     [$.if_statement],
-    [$.block_name, $.enum_declaration, $.object_declaration, $.given_block],
+    [$.block_name, $.enum_declaration, $.object_declaration, $.given_block, $.struct_declaration, $.trait_declaration],
   ],
 
   rules: {
@@ -178,7 +179,10 @@ module.exports = grammar({
     ),
 
     struct_declaration: $ => seq(
-      '(', field('name', $._name), optional($.generic_parameters), ')',
+      choice(
+        seq('(', field('name', $._name), optional($.generic_parameters), ')'),
+        seq('[', field('name', $._name), optional($.generic_parameters), '|', 'struct', ']'),
+      ),
       $._newline,
       optional($._struct_body),
     ),
@@ -202,7 +206,10 @@ module.exports = grammar({
     ),
 
     trait_declaration: $ => seq(
-      '<', field('name', $._name), optional($.generic_parameters), '>',
+      choice(
+        seq('<', field('name', $._name), optional($.generic_parameters), '>'),
+        seq('[', field('name', $._name), optional($.generic_parameters), '|', 'trait', ']'),
+      ),
       $._newline,
       optional($._trait_body),
     ),
@@ -213,10 +220,25 @@ module.exports = grammar({
         seq('{', '{', field('name', $._name), optional($.generic_parameters), '}', '}'),
         seq('[', '[', field('name', $._name), optional($.generic_parameters), ']', ']'),
         seq('<<', field('name', $._name), optional($.generic_parameters), '>>'),
+        seq('[', '[', field('name', $._name), optional($.generic_parameters), '|', field('header', $.impl_header), ']', ']'),
       ),
       $._newline,
       optional($._impl_body),
     ),
+
+    impl_header: $ => choice(
+      'struct',
+      'object',
+      'trait',
+      seq('impl', optional(field('conforms', $.impl_trait_list)), optional(seq(',', field('constraints', $.impl_constraint_list)))),
+      seq('impl', field('constraints', $.impl_constraint_list)),
+    ),
+
+    impl_trait_list: $ => seq($._name, repeat(seq('+', $._name))),
+
+    impl_constraint_list: $ => seq($.impl_constraint, repeat(seq(',', $.impl_constraint))),
+
+    impl_constraint: $ => seq(field('name', $._name), ':', field('type', $._type)),
 
     function_declaration: $ => seq(
       field('name', $._name),
