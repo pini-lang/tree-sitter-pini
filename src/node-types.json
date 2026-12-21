@@ -3839,11 +3839,6 @@
     }
   },
   {
-    "type": "nil_literal",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "object_declaration",
     "named": true,
     "fields": {
@@ -4415,11 +4410,6 @@
         ]
       }
     }
-  },
-  {
-    "type": "pass_statement",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "pattern",
@@ -6667,8 +6657,8 @@
     "named": false
   },
   {
-    "type": "nil",
-    "named": false
+    "type": "nil_literal",
+    "named": true
   },
   {
     "type": "object",
@@ -6679,8 +6669,8 @@
     "named": false
   },
   {
-    "type": "pass",
-    "named": false
+    "type": "pass_statement",
+    "named": true
   },
   {
     "type": "return",

@@ -161,3 +161,31 @@ generic trait impl
                 (argument_list
                   (self_expression)))
               (integer_literal))))))))
+
+==================
+escaped keyword block names
+==================
+
+[`foreign`|import]
+x = "../x"
+
+[`given`|foreign]
+f: () -> ()
+---
+
+(source_file
+  (import_block
+    (block_name
+      (escaped_identifier))
+    (import_entry
+      (identifier)
+      (string
+        (string_start)
+        (string_end))))
+  (foreign_block
+    (block_name
+      (escaped_identifier))
+    (foreign_symbol
+      (identifier)
+      (parenthesized_type
+        (parenthesized_type)))))
