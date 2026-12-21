@@ -25,7 +25,7 @@ string interpolation
 ==================
 
 f|func(x: I32,) -> (String,):
-    return "值=\(x)"
+    return "值=${x}"
 ---
 
 (source_file
@@ -77,3 +77,26 @@ f|func() -> (I32,):
         (float_literal))
       (return_statement
         (identifier)))))
+
+==================
+string dollar literal
+==================
+
+f|func(x: I32,) -> (String,):
+    return "$x \${x}"
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (parenthesized_type
+      (type_identifier))
+    (block
+      (return_statement
+        (string
+          (string_start)
+          (string_end))))))

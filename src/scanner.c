@@ -132,7 +132,17 @@ static bool scan_string(Scanner *scanner, TSLexer *lexer, const bool *valid_symb
     if (lexer->eof(lexer) || lexer->lookahead == '\n') {
       return false;
     }
-    if (lexer->lookahead == '(') {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = STRING_CONTENT;
+    return true;
+  }
+
+  bool has_content = false;
+  // `${` 开启插值；其余 `$` 按普通字符并入内容。
+  if (c == '$') {
+    advance(lexer);
+    if (!lexer->eof(lexer) && lexer->lookahead == '{') {
       if (!valid_symbols[INTERPOLATION_START]) {
         return false;
       }
@@ -142,17 +152,21 @@ static bool scan_string(Scanner *scanner, TSLexer *lexer, const bool *valid_symb
       push_mode(scanner, MODE_INTERPOLATION);
       return true;
     }
-    advance(lexer);
-    lexer->mark_end(lexer);
-    lexer->result_symbol = STRING_CONTENT;
-    return true;
+    has_content = true;
   }
-
-  bool has_content = false;
   while (!lexer->eof(lexer)) {
     c = lexer->lookahead;
     if (c == '"' || c == '\\' || c == '\n') {
       break;
+    }
+    if (c == '$') {
+      lexer->mark_end(lexer);
+      advance(lexer);
+      if (!lexer->eof(lexer) && lexer->lookahead == '{') {
+        lexer->result_symbol = STRING_CONTENT;
+        return true;
+      }
+      continue;
     }
     advance(lexer);
     has_content = true;
