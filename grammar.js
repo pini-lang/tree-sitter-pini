@@ -713,10 +713,7 @@ module.exports = grammar({
 
     type_identifier: $ => /[\p{L}_](?:[\p{L}\p{Nd}_\u0300-\u036f\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f])*/,
 
-    block_name: $ => choice(
-      $._name,
-      ...KEYWORDS.map(keyword => alias(keyword, $.identifier)),
-    ),
+    block_name: $ => $._name,
 
     integer_literal: $ => token(choice(
       /0[xX][0-9a-fA-F]+/,
