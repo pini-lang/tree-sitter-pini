@@ -28,7 +28,7 @@ tree-sitter build --output parser/pini.so # 本地编译 parser，供 Neovim 挂
 PINI_BOOTSTRAP_DIR=../pini-bootstrap PINI_SWIFT_DIR=../pini-swift bash scripts/check-corpus.sh
 ```
 
-语料门禁解析三组合法语料：14 个 `category = "legal"` 且 `kind = "pass"` 的 conformance 用例（28 个 `.pini`）、`pini-swift/examples` 的 70 个顶层示例与 `pini-bootstrap` 的 352 个 `.pini` 源文件，共 450 个；任一文件出现 ERROR 或 MISSING 即失败。两仓默认按脚本旁的兄弟目录定位，也可用环境变量指定。
+语料门禁解析三组合法语料：15 个 `category = "legal"` 且 `kind = "pass"` 的 conformance 用例（30 个 `.pini`）、`pini-swift/examples` 的 70 个顶层示例与 `pini-bootstrap` 的 352 个 `.pini` 源文件，共 452 个；任一文件出现 ERROR 或 MISSING 即失败。两仓默认按脚本旁的兄弟目录定位，也可用环境变量指定。
 
 生成物与 `grammar.js` 同提交；生成时保持 CLI 版本与平台一致，跨机器状态编号差异属已知现象。
 

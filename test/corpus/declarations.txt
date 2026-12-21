@@ -189,3 +189,80 @@ f: () -> ()
       (identifier)
       (parenthesized_type
         (parenthesized_type)))))
+
+==================
+unified block syntax
+==================
+
+[点|struct]
+x: I32 = 0
+
+[可比较|trait]
+比较|self(其他: own,) -> (I32,)
+
+[[点|struct]]
+取|self() -> (I32,):
+    return self.x
+
+[[盒<T>|impl 可比较+可描述, T: 可比较]]
+取|self() -> (T,):
+    return self.值
+---
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (field_item
+      (field_declaration
+        (identifier)
+        (type_identifier)
+        (integer_literal))))
+  (trait_declaration
+    (identifier)
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type_identifier)))
+        (parenthesized_type
+          (type_identifier)))))
+  (impl_block
+    (identifier)
+    (impl_header)
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (parenthesized_type
+          (type_identifier))
+        (block
+          (return_statement
+            (member_expression
+              (self_expression)
+              (identifier)))))))
+  (impl_block
+    (identifier)
+    (generic_parameters
+      (generic_parameter
+        (type_identifier)))
+    (impl_header
+      (impl_trait_list
+        (identifier)
+        (identifier))
+      (impl_constraint_list
+        (impl_constraint
+          (identifier)
+          (type_identifier))))
+    (method_item
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (parenthesized_type
+          (type_identifier))
+        (block
+          (return_statement
+            (member_expression
+              (self_expression)
+              (identifier))))))))
